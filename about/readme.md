@@ -12,4 +12,4 @@ We are a community of students, professionals, and dreamers working together to 
 *   [**Governance**](governance.md): How we make decisions and organize ourselves.
 
 ## Join Us
-Check out our [Members](members/) directory to see who we are, or browse [Active Projects](../projects/active/) to get involved.
+Check out our [Members](../members/) directory to see who we are, or browse [Active Projects](../projects/active/) to get involved.

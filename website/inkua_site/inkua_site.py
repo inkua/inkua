@@ -50,10 +50,17 @@ def footer() -> rx.Component:
     )
 
 
-def layout(*children: rx.Component) -> rx.Component:
+def layout(*children: rx.Component, **content_props) -> rx.Component:
+    content_box_props = {
+        "width": "100%",
+        "max_width": "1100px",
+        "margin": "0 auto",
+        "padding": "2em",
+        **content_props,
+    }
     return rx.vstack(
         navbar(),
-        rx.box(*children, width="100%", max_width="1100px", margin="0 auto", padding="2em"),
+        rx.vstack(*children, **content_box_props),
         footer(),
         spacing="0",
         width="100%",
@@ -168,6 +175,14 @@ def about_page() -> rx.Component:
     return layout(*children, spacing="2", align="start", width="100%")
 
 
+def _make_project_page(project: dict):
+    def _page() -> rx.Component:
+        return project_detail(project)
+
+    _page.__name__ = f"project_{project['slug'].replace('-', '_')}"
+    return _page
+
+
 app = rx.App()
 app.add_page(home, route="/", title="InkuA — Open Source Hybrid Organization")
 app.add_page(projects_index, route="/projects", title="Projects · InkuA")
@@ -175,7 +190,7 @@ app.add_page(news_index, route="/news", title="News · InkuA")
 app.add_page(about_page, route="/about", title="About · InkuA")
 for _project in PROJECTS:
     app.add_page(
-        project_detail(_project),
+        _make_project_page(_project),
         route=f"/projects/{_project['slug']}",
         title=f"{_project['name']} · InkuA",
     )

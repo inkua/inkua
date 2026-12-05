@@ -6,9 +6,9 @@ There is no CMS and no database. The site reads:
 
 | Source | Becomes |
 | ------ | ------- |
-| `areas/**/PROJECT.md` + `README.md` | the Projects index and each project page |
+| `areas/*/*/PROJECT.md` + `README.md` | the Projects index and each project page |
 | `about/*.md` | the institutional pages (fallback: the root `README.md`) |
-| `news/**/*.md` | the News room |
+| `news/published/**/*.md` | the News room |
 
 Edit a markdown file, and the website reflects it. See
 `../docs/website-architecture.md` for the full rationale.
@@ -27,11 +27,12 @@ Then open http://localhost:3000.
 ## Build for production
 
 ```bash
-reflex export --frontend-only   # static build in web/build
+reflex export --frontend-only --no-zip   # static build in .web/build/client
 ```
 
-Host it behind a Cloudflare Tunnel like `frank-escudero.com`, or on GitHub
-Pages.
+By default, `rxconfig.py` binds the backend to `127.0.0.1` and sets
+`deploy_url="https://inkua.eu"` for hosting behind a Cloudflare Tunnel
+(override via `INKUA_BACKEND_HOST` and `INKUA_DEPLOY_URL`).
 
 ## Layout
 
