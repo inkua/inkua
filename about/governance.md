@@ -11,8 +11,8 @@ InkuA operates on a decentralized model where decision-making authority is distr
 ## Roles
 
 *   **Members**: Everyone who contributes to a project.
-*   **Leads/Architects**: Those who take responsibility for a project's success and guide its direction. See [Leads](../inkua/members/leads/).
-*   **Advisors**: [Honorary Members](../inkua/members/honorary/) who provide guidance and expertise.
+*   **Leads/Architects**: Those who take responsibility for a project's success and guide its direction. See [Members](../members/).
+*   **Advisors**: [Honorary Members & Advisors](../members/) who provide guidance and expertise.
 
 ## Planning & Strategy
 
